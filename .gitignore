@@ -1,0 +1,5 @@
+.env
+.env.demo
+__pycache__/
+*.py[cod]
+data/recepciones/

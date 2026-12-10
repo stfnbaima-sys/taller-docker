@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gestiona las solicitudes de cita del taller.">
+  <title>Solicitudes de cita | Taller</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/auth.js" defer></script>
+  <script src="/static/js/citas-empleado.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="/" aria-label="Taller, panel de empleados">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span><strong>Taller</strong><small>Solicitudes de cita</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="header-label inline-link" href="/">Volver al panel</a>
+        <button id="logout-button" class="secondary-button" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">AGENDA DEL TALLER</p>
+      <h1 id="page-title">Solicitudes pendientes</h1>
+      <p>Confirma o rechaza las solicitudes. Recuerda contactar al cliente para comunicarle la decisión.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="appointments-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">CITAS</p>
+          <h2 id="appointments-title">Pendientes de gestionar</h2>
+        </div>
+        <button id="appointments-refresh" class="secondary-button" type="button">Actualizar</button>
+      </div>
+      <p id="appointments-status" class="status-message" role="status" aria-live="polite"></p>
+      <div id="appointments-list" class="appointment-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Solo los empleados autenticados pueden ver y gestionar estas solicitudes.</p>
+  </footer>
+</body>
+</html>

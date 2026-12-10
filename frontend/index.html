@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Registro y seguimiento de reparaciones del taller.">
+  <title>Reparaciones | Taller</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/auth.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="/" aria-label="Taller, inicio">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>
+          <strong>Taller</strong>
+          <small>Gestión de reparaciones</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="header-label">Panel de servicio</span>
+        <button id="logout-button" class="secondary-button" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">ÓRDENES DE TRABAJO</p>
+      <h1 id="page-title">Reparaciones</h1>
+      <p>Registra un vehículo y consulta las reparaciones del taller.</p>
+      <p><a class="inline-link" href="/consulta.html">¿Eres cliente? Consulta tu reparación con DNI/NIE y código.</a></p>
+      <p><a class="inline-link" href="/solicitar-cita.html">Solicitar una cita en el taller</a></p>
+      <p><a class="inline-link" href="/citas-empleado.html">Gestionar solicitudes de cita</a></p>
+      <p><a class="inline-link" href="/recepcion.html">Registrar recepción de un vehículo</a></p>
+      <p><a class="inline-link" href="/registro.html">Registrar una cuenta de empleado</a></p>
+    </section>
+
+    <section id="repair-access-panel" class="access-code-panel" aria-live="polite" hidden>
+      <h3>Código de acceso del cliente</h3>
+      <p id="repair-access-label"></p>
+      <p>Este código se muestra una sola vez. Entrégalo al cliente junto con su DNI/NIE para que solo pueda consultar esta reparación.</p>
+      <code id="repair-access-code"></code>
+      <button id="copy-repair-access-code" class="secondary-button" type="button">Copiar código</button>
+      <p id="repair-access-code-status" class="status-message" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="form-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">NUEVA ORDEN</p>
+          <h2 id="form-title">Crear reparación</h2>
+        </div>
+        <span class="required-note">* Campos obligatorios</span>
+      </div>
+
+      <form id="repair-form">
+        <div class="form-grid">
+          <label class="field" for="matricula">
+            <span>Matrícula <span aria-hidden="true">*</span></span>
+            <input id="matricula" name="matricula" type="text" maxlength="20" autocomplete="off" required>
+          </label>
+
+          <label class="field" for="marca">
+            <span>Marca <span aria-hidden="true">*</span></span>
+            <input id="marca" name="marca" type="text" maxlength="50" required>
+          </label>
+
+          <label class="field" for="modelo">
+            <span>Modelo <span aria-hidden="true">*</span></span>
+            <input id="modelo" name="modelo" type="text" maxlength="50" required>
+          </label>
+
+          <label class="field" for="anio">
+            <span>Año <span aria-hidden="true">*</span></span>
+            <input id="anio" name="anio" type="number" min="1" step="1" inputmode="numeric" required>
+          </label>
+
+          <label class="field" for="cliente">
+            <span>Cliente <span aria-hidden="true">*</span></span>
+            <input id="cliente" name="cliente" type="text" maxlength="100" autocomplete="name" required>
+          </label>
+
+          <label class="field" for="dni">
+            <span>DNI o NIE <span aria-hidden="true">*</span></span>
+            <input id="dni" name="dni" type="text" minlength="9" maxlength="9" pattern="([0-9]{8}[A-Za-zÑñ]|[A-Za-zÑñ][0-9]{7}[A-Za-zÑñ])" autocomplete="off" autocapitalize="characters" required>
+          </label>
+
+          <label class="field" for="telefono">
+            <span>Teléfono <span aria-hidden="true">*</span></span>
+            <input id="telefono" name="telefono" type="tel" maxlength="20" autocomplete="tel" required>
+          </label>
+
+          <label class="field field-full" for="averia">
+            <span>Descripción de la avería <span aria-hidden="true">*</span></span>
+            <textarea id="averia" name="averia" rows="4" required></textarea>
+          </label>
+        </div>
+
+        <div class="form-footer">
+          <p id="form-status" class="status-message" role="status" aria-live="polite"></p>
+          <button id="submit-button" class="primary-button" type="submit">Crear reparación</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ACTIVIDAD DEL TALLER</p>
+          <h2 id="list-title">Reparaciones registradas</h2>
+        </div>
+        <button id="refresh-button" class="secondary-button" type="button">Actualizar</button>
+      </div>
+      <p id="list-status" class="list-status" role="status" aria-live="polite">Cargando reparaciones…</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Matrícula</th>
+              <th scope="col">Vehículo</th>
+              <th scope="col">Cliente</th>
+              <th scope="col">Avería</th>
+              <th scope="col">Entrada</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Coste</th>
+              <th scope="col">Gestión</th>
+            </tr>
+          </thead>
+          <tbody id="repairs-body">
+            <tr><td class="empty-row" colspan="7">Cargando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Gestión interna del taller</p>
+  </footer>
+</body>
+</html>

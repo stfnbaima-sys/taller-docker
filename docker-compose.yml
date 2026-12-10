@@ -1,0 +1,58 @@
+services:
+
+  aplicacion:
+    build: .
+    container_name: gestion-reparaciones
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      PHOTO_STORAGE_DIR: /data/recepciones
+      STAFF_USERNAME: ${STAFF_USERNAME:?Set STAFF_USERNAME in .env}
+      STAFF_PASSWORD: ${STAFF_PASSWORD:?Set STAFF_PASSWORD in .env}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TALLER_NOMBRE: ${TALLER_NOMBRE:-Taller}
+      TALLER_NIF: ${TALLER_NIF:-}
+      TALLER_DIRECCION: ${TALLER_DIRECCION:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+     - ./app:/workspace/app
+     - ./data/recepciones:/data/recepciones
+
+  frontend:
+    build: ./frontend
+    container_name: frontend-reparaciones
+    restart: unless-stopped
+    ports:
+      - "5000:80"
+    depends_on:
+      - aplicacion
+
+  db:
+    image: postgres:16
+    container_name: postgres-reparaciones
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./app/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./app/database/migrations/004_citas_acceso_facturas.sql:/docker-entrypoint-initdb.d/zz_004_citas_acceso_facturas.sql:ro
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

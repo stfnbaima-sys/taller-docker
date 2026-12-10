@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Registro de recepción de vehículos y fotografías.">
+  <title>Recepción de vehículo | Taller</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/auth.js" defer></script>
+  <script src="/static/js/recepcion.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="/" aria-label="Taller, inicio">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>
+          <strong>Taller</strong>
+          <small>Gestión de reparaciones</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="header-label inline-link" href="/">Volver a reparaciones</a>
+        <button id="logout-button" class="secondary-button" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">ENTRADA DE VEHÍCULOS</p>
+      <h1 id="page-title">Registrar recepción</h1>
+      <p>Asocia la inspección inicial a una orden de reparación y guarda fotografías localmente.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="form-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">INSPECCIÓN INICIAL</p>
+          <h2 id="form-title">Datos del vehículo</h2>
+        </div>
+        <span class="required-note">* Campos obligatorios</span>
+      </div>
+
+      <form id="receipt-form">
+        <div class="form-grid">
+          <label class="field field-full" for="reparacion-id">
+            <span>Orden de reparación <span aria-hidden="true">*</span></span>
+            <select id="reparacion-id" name="reparacion_id" data-recepcion-field required>
+              <option value="">Cargando órdenes…</option>
+            </select>
+          </label>
+
+          <label class="field" for="kilometros">
+            <span>Kilometraje <span aria-hidden="true">*</span></span>
+            <input id="kilometros" name="kilometros" type="number" min="0" step="1" inputmode="numeric" data-recepcion-field required>
+          </label>
+
+          <label class="field" for="estado-llegada">
+            <span>Estado al llegar <span aria-hidden="true">*</span></span>
+            <input id="estado-llegada" name="estado_llegada" type="text" maxlength="30" data-recepcion-field required>
+          </label>
+
+          <label class="field" for="motor-arranca">
+            <span>¿Arranca el motor? <span aria-hidden="true">*</span></span>
+            <select id="motor-arranca" name="motor_arranca" data-recepcion-field required>
+              <option value="">Selecciona…</option>
+              <option value="true">Sí</option>
+              <option value="false">No</option>
+            </select>
+          </label>
+
+          <label class="field" for="motor-funciona">
+            <span>¿Funciona el motor? <span aria-hidden="true">*</span></span>
+            <select id="motor-funciona" name="motor_funciona" data-recepcion-field required>
+              <option value="">Selecciona…</option>
+              <option value="true">Sí</option>
+              <option value="false">No</option>
+            </select>
+          </label>
+
+          <label class="field" for="bateria-marca">
+            <span>Marca de la batería</span>
+            <input id="bateria-marca" name="bateria_marca" type="text" maxlength="80" data-recepcion-field>
+          </label>
+
+          <label class="field" for="bateria-voltaje">
+            <span>Voltaje de la batería</span>
+            <input id="bateria-voltaje" name="bateria_voltaje" type="number" min="0.01" max="999.99" step="0.01" data-recepcion-field>
+          </label>
+
+          <label class="field" for="nivel-combustible">
+            <span>Nivel de combustible</span>
+            <input id="nivel-combustible" name="nivel_combustible" type="text" maxlength="30" data-recepcion-field>
+          </label>
+
+          <label class="field field-full" for="testigos-encendidos">
+            <span>Testigos encendidos</span>
+            <textarea id="testigos-encendidos" name="testigos_encendidos" rows="2" data-recepcion-field></textarea>
+          </label>
+
+          <label class="field field-full" for="danos-existentes">
+            <span>Daños existentes</span>
+            <textarea id="danos-existentes" name="danos_existentes" rows="3" data-recepcion-field></textarea>
+          </label>
+
+          <label class="field field-full" for="observaciones">
+            <span>Observaciones</span>
+            <textarea id="observaciones" name="observaciones" rows="3" data-recepcion-field></textarea>
+          </label>
+
+          <label class="field" for="zona-fotografias">
+            <span>Zona de las fotografías</span>
+            <select id="zona-fotografias" name="zona">
+              <option>General</option>
+              <option>Frontal</option>
+              <option>Posterior</option>
+              <option>Lateral</option>
+              <option>Interior</option>
+              <option>Motor</option>
+            </select>
+          </label>
+
+          <label class="field" for="fotografias">
+            <span>Fotografías</span>
+            <input id="fotografias" name="fotografias" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          </label>
+        </div>
+
+        <p class="required-note">Puedes adjuntar hasta 10 imágenes JPEG, PNG o WebP; máximo 5 MB por imagen. La zona seleccionada se aplica a todas.</p>
+        <div class="form-footer">
+          <div>
+            <p id="receipt-status" class="status-message" role="status" aria-live="polite"></p>
+            <button id="skip-photos-button" class="secondary-button" type="button" hidden>Finalizar sin fotografías</button>
+          </div>
+          <button id="submit-button" class="primary-button" type="submit" disabled>Registrar recepción</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Gestión interna del taller</p>
+  </footer>
+</body>
+</html>

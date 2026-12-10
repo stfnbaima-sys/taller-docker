@@ -1,0 +1,55 @@
+name: taller-demo
+
+services:
+  aplicacion:
+    build: .
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: taller_demo
+      DB_USER: taller_demo
+      DB_PASSWORD: ${DEMO_POSTGRES_PASSWORD:?Set DEMO_POSTGRES_PASSWORD in .env.demo}
+      PHOTO_STORAGE_DIR: /data/recepciones
+      STAFF_USERNAME: demo-admin
+      STAFF_PASSWORD: ${DEMO_STAFF_PASSWORD:?Set DEMO_STAFF_PASSWORD in .env.demo}
+      SESSION_SECRET: ${DEMO_SESSION_SECRET:?Set DEMO_SESSION_SECRET in .env.demo}
+      COOKIE_SECURE: "false"
+      TALLER_NOMBRE: ${TALLER_NOMBRE:-Taller}
+      TALLER_NIF: ${TALLER_NIF:-}
+      TALLER_DIRECCION: ${TALLER_DIRECCION:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - demo_photos:/data/recepciones
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5001:80"
+    depends_on:
+      - aplicacion
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: taller_demo
+      POSTGRES_USER: taller_demo
+      POSTGRES_PASSWORD: ${DEMO_POSTGRES_PASSWORD:?Set DEMO_POSTGRES_PASSWORD in .env.demo}
+    volumes:
+      - demo_postgres_data:/var/lib/postgresql/data
+      - ./app/database/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+      - ./app/database/init_demo.sql:/docker-entrypoint-initdb.d/20-demo.sql:ro
+      - ./app/database/migrations/004_citas_acceso_facturas.sql:/docker-entrypoint-initdb.d/30-citas-acceso-facturas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  demo_postgres_data:
+  demo_photos:

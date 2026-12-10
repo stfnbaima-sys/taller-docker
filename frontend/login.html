@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acceso para empleados del taller.">
+  <title>Acceso del personal | Taller</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/login.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="/consulta.html" aria-label="Taller, consulta de clientes">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>
+          <strong>Taller</strong>
+          <small>Acceso del personal</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="header-label inline-link" href="/solicitar-cita.html">Solicitar cita</a>
+        <a class="header-label inline-link" href="/consulta.html">Consulta de clientes</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">ZONA PRIVADA</p>
+      <h1 id="page-title">Acceso de empleados</h1>
+      <p>Inicia sesión para gestionar reparaciones y registrar recepciones.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="login-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">CUENTA DEL TALLER</p>
+          <h2 id="login-title">Iniciar sesión</h2>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <div class="form-grid">
+          <label class="field field-full" for="username">
+            <span>Usuario</span>
+            <input id="username" name="username" type="text" autocomplete="username" required>
+          </label>
+
+          <label class="field field-full" for="password">
+            <span>Contraseña</span>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+        </div>
+
+        <div class="form-footer">
+          <p id="login-status" class="status-message" role="status" aria-live="polite"></p>
+          <button id="login-button" class="primary-button" type="submit">Entrar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Acceso exclusivo para empleados</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta la reparación vinculada a tu código de acceso.">
+  <title>Consulta de reparaciones | Taller</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/consulta.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="/consulta.html" aria-label="Taller, consulta de clientes">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>
+          <strong>Taller</strong>
+          <small>Gestión de reparaciones</small>
+        </span>
+      </a>
+      <span class="header-label">Consulta de clientes</span>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">ÁREA DE CLIENTES</p>
+      <h1 id="page-title">Consulta tus reparaciones</h1>
+      <p>Introduce tu DNI o NIE y el código de acceso que te entregó el taller. Cada código permite consultar una sola reparación.</p>
+      <p>Para consultar y responder a un presupuesto también necesitarás el código único que te facilite el taller.</p>
+      <p><a class="inline-link" href="/solicitar-cita.html">Solicitar una cita en el taller</a></p>
+    </section>
+
+    <section class="panel" aria-labelledby="lookup-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">IDENTIFICACIÓN</p>
+          <h2 id="lookup-title">Identificar mi reparación</h2>
+        </div>
+        <span class="required-note">* Campo obligatorio</span>
+      </div>
+
+      <form id="customer-lookup">
+        <div class="form-grid">
+          <label class="field field-full" for="lookup-dni">
+            <span>DNI o NIE <span aria-hidden="true">*</span></span>
+            <input id="lookup-dni" name="dni" type="text" minlength="9" maxlength="9" pattern="([0-9]{8}[A-Za-zÑñ]|[A-Za-zÑñ][0-9]{7}[A-Za-zÑñ])" autocomplete="off" autocapitalize="characters" required>
+          </label>
+          <label class="field field-full" for="lookup-code">
+            <span>Código de acceso del taller <span aria-hidden="true">*</span></span>
+            <input id="lookup-code" name="codigo_acceso" type="text" minlength="32" maxlength="32" pattern="[A-Za-z0-9_-]{32}" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          </label>
+        </div>
+
+        <div class="form-footer">
+          <p id="lookup-status" class="status-message" role="status" aria-live="polite">
+            Consulta tus reparaciones con el DNI o NIE registrado en el taller.
+          </p>
+          <button id="lookup-button" class="primary-button" type="submit">Consultar mi reparación</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-panel" class="panel" aria-labelledby="results-title" hidden>
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">RESULTADOS</p>
+          <h2 id="results-title">Tus reparaciones</h2>
+        </div>
+      </div>
+      <div id="results-list" class="repair-results"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Consulta de clientes</p>
+  </footer>
+</body>
+</html>

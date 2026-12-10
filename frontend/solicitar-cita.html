@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solicita una cita para tu vehículo en el taller.">
+  <title>Solicitar cita | Taller</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/solicitar-cita.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="/consulta.html" aria-label="Taller, área de clientes">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span><strong>Taller</strong><small>Solicitar cita</small></span>
+      </a>
+      <a class="header-label inline-link" href="/consulta.html">Consulta de reparaciones</a>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">ÁREA DE CLIENTES</p>
+      <h1 id="page-title">Solicitar una cita</h1>
+      <p>Indica tus datos, los del vehículo y el horario que prefieres. El taller confirmará la cita; el envío de esta solicitud no reserva el horario.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="appointment-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">SOLICITUD</p>
+          <h2 id="appointment-title">Datos de contacto y del vehículo</h2>
+        </div>
+      </div>
+      <form id="appointment-form">
+        <div class="form-grid">
+          <label class="field" for="appointment-name">
+            <span>Nombre completo *</span>
+            <input id="appointment-name" name="nombre" type="text" maxlength="100" autocomplete="name" required>
+          </label>
+          <label class="field" for="appointment-dni">
+            <span>DNI o NIE *</span>
+            <input id="appointment-dni" name="dni" type="text" minlength="9" maxlength="9" pattern="([0-9]{8}[A-Za-zÑñ]|[A-Za-zÑñ][0-9]{7}[A-Za-zÑñ])" autocapitalize="characters" required>
+          </label>
+          <label class="field" for="appointment-phone">
+            <span>Teléfono *</span>
+            <input id="appointment-phone" name="telefono" type="tel" minlength="6" maxlength="20" autocomplete="tel" required>
+          </label>
+          <label class="field" for="appointment-plate">
+            <span>Matrícula *</span>
+            <input id="appointment-plate" name="matricula" type="text" maxlength="20" required>
+          </label>
+          <label class="field" for="appointment-brand">
+            <span>Marca *</span>
+            <input id="appointment-brand" name="marca" type="text" maxlength="50" required>
+          </label>
+          <label class="field" for="appointment-model">
+            <span>Modelo *</span>
+            <input id="appointment-model" name="modelo" type="text" maxlength="50" required>
+          </label>
+          <label class="field" for="appointment-date">
+            <span>Fecha preferida *</span>
+            <input id="appointment-date" name="fecha" type="date" required>
+          </label>
+          <label class="field" for="appointment-time">
+            <span>Hora preferida *</span>
+            <input id="appointment-time" name="hora" type="time" required>
+          </label>
+          <label class="field field-full" for="appointment-reason">
+            <span>Motivo de la cita *</span>
+            <textarea id="appointment-reason" name="motivo" rows="4" maxlength="1000" required></textarea>
+          </label>
+        </div>
+        <div class="form-footer">
+          <p id="appointment-status" class="status-message" role="status" aria-live="polite"></p>
+          <button id="appointment-submit" class="primary-button" type="submit">Enviar solicitud</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>El taller se pondrá en contacto para confirmar o proponer otro horario.</p>
+  </footer>
+</body>
+</html>

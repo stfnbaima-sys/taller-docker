@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alta privada de cuentas de empleados del taller.">
+  <title>Registrar empleado | Taller</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/auth.js" defer></script>
+  <script src="/static/js/registro.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="/" aria-label="Taller, panel de empleados">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>
+          <strong>Taller</strong>
+          <small>Gestión de reparaciones</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="header-label inline-link" href="/">Volver al panel</a>
+        <button id="logout-button" class="secondary-button" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">ZONA PRIVADA</p>
+      <h1 id="page-title">Registrar empleado</h1>
+      <p>Crea una cuenta para que otro empleado pueda acceder al panel del taller.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="form-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">NUEVA CUENTA</p>
+          <h2 id="form-title">Datos del empleado</h2>
+        </div>
+      </div>
+
+      <form id="registro-form">
+        <div class="form-grid">
+          <label class="field field-full" for="nombre">
+            <span>Nombre</span>
+            <input id="nombre" name="nombre" type="text" maxlength="100" autocomplete="name" required>
+          </label>
+
+          <label class="field field-full" for="usuario">
+            <span>Usuario</span>
+            <input id="usuario" name="usuario" type="text" minlength="3" maxlength="80"
+              pattern="[a-zA-Z0-9._-]+" autocomplete="username" required>
+          </label>
+
+          <label class="field field-full" for="password">
+            <span>Contraseña (mínimo 12 caracteres)</span>
+            <input id="password" name="password" type="password" minlength="12" maxlength="128"
+              autocomplete="new-password" required>
+          </label>
+        </div>
+
+        <div class="form-footer">
+          <p id="registro-status" class="status-message" role="status" aria-live="polite"></p>
+          <button id="registro-button" class="primary-button" type="submit">Crear empleado</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Solo los empleados con sesión iniciada pueden crear cuentas.</p>
+  </footer>
+</body>
+</html>

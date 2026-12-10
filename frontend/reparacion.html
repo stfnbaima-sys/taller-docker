@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gestiona el estado y presupuesto de una reparación.">
+  <title>Seguimiento de reparación | Taller</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/auth.js" defer></script>
+  <script src="/static/js/reparacion.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="/" aria-label="Taller, panel de empleados">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>
+          <strong>Taller</strong>
+          <small>Gestión de reparaciones</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="header-label inline-link" href="/">Volver al panel</a>
+        <button id="logout-button" class="secondary-button" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">GESTIÓN DE REPARACIÓN</p>
+      <h1 id="page-title">Seguimiento</h1>
+      <p id="repair-heading">Cargando reparación…</p>
+    </section>
+
+    <section class="panel" aria-labelledby="status-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ESTADO DEL VEHÍCULO</p>
+          <h2 id="status-title">Actualizar estado</h2>
+        </div>
+      </div>
+      <form id="status-form">
+        <div class="form-grid">
+          <label class="field" for="repair-state">
+            <span>Nuevo estado</span>
+            <select id="repair-state" name="estado" required>
+              <option value="" selected disabled>Elige un estado</option>
+              <option>Pendiente</option>
+              <option>En diagnóstico</option>
+              <option>Presupuesto enviado</option>
+              <option>En reparación</option>
+              <option>Finalizado</option>
+              <option>Entregado</option>
+            </select>
+          </label>
+          <label class="field field-full" for="status-note">
+            <span>Observación (opcional)</span>
+            <textarea id="status-note" name="observacion" rows="3" maxlength="2000"></textarea>
+          </label>
+          <label class="checkbox-field field-full" for="share-note">
+            <input id="share-note" name="compartir_con_cliente" type="checkbox">
+            <span>Compartir esta observación con el cliente</span>
+          </label>
+        </div>
+        <div class="form-footer">
+          <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+          <button id="status-button" class="primary-button" type="submit">Guardar estado</button>
+        </div>
+      </form>
+
+      <div class="subsection">
+        <h3>Historial de actualizaciones</h3>
+        <ol id="history-list" class="staff-timeline"></ol>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="customer-access-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ACCESO DEL CLIENTE</p>
+          <h2 id="customer-access-title">Código para consultar esta reparación</h2>
+        </div>
+      </div>
+      <p class="muted-copy">El cliente necesita su DNI/NIE y un código único. Generar otro código invalida el anterior. Entrégalo al cliente por un canal seguro.</p>
+      <button id="generate-customer-code" class="secondary-button" type="button">Generar código nuevo</button>
+      <section id="customer-code-panel" class="access-code-panel" aria-live="polite" hidden>
+        <h3>Código de acceso del cliente</h3>
+        <code id="customer-access-code"></code>
+        <button id="copy-customer-code" class="secondary-button" type="button">Copiar código</button>
+        <p id="customer-code-status" class="status-message" role="status"></p>
+      </section>
+    </section>
+
+    <section class="panel" aria-labelledby="budget-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">PRESUPUESTO</p>
+          <h2 id="budget-title">Crear y enviar presupuesto</h2>
+        </div>
+      </div>
+      <p class="muted-copy">Introduce el coste antes de IVA de cada trabajo. El IVA del 21% y el total se calculan automáticamente.</p>
+
+      <form id="budget-form">
+        <div id="budget-lines" class="budget-lines"></div>
+        <button id="add-line-button" class="secondary-button" type="button">Añadir trabajo</button>
+        <dl class="quote-totals budget-preview">
+          <div><dt>Subtotal</dt><dd id="preview-subtotal">0,00 €</dd></div>
+          <div><dt>IVA (21%)</dt><dd id="preview-iva">0,00 €</dd></div>
+          <div class="quote-total"><dt>Total</dt><dd id="preview-total">0,00 €</dd></div>
+        </dl>
+        <div class="form-footer">
+          <p id="budget-message" class="status-message" role="status" aria-live="polite"></p>
+          <button id="budget-button" class="primary-button" type="submit">Enviar presupuesto</button>
+        </div>
+      </form>
+
+      <section id="access-code-panel" class="access-code-panel" aria-live="polite" hidden>
+        <h3>Código de acceso del cliente</h3>
+        <p>Este código solo se muestra ahora. Cópialo y entrégalo al cliente por un canal seguro; lo necesitará junto con su DNI/NIE.</p>
+        <code id="access-code"></code>
+        <button id="copy-code-button" class="secondary-button" type="button">Copiar código</button>
+        <p id="copy-code-status" class="status-message" role="status"></p>
+      </section>
+
+      <div class="subsection">
+        <h3>Presupuestos anteriores</h3>
+        <div id="budget-history" class="budget-history"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="invoice-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">FACTURACIÓN</p>
+          <h2 id="invoice-title">Crear factura</h2>
+        </div>
+      </div>
+      <p class="muted-copy">La mano de obra se calcula con horas × tarifa. El IVA se puede ajustar por línea y el servidor calcula los importes definitivos.</p>
+      <p class="invoice-notice">Antes de usar estos documentos como facturas fiscales, configura los datos del emisor en el entorno del taller y confirma con tu gestor los requisitos aplicables. No se incluye integración de facturación electrónica.</p>
+
+      <form id="invoice-form">
+        <div class="form-grid">
+          <label class="field" for="invoice-client-name">
+            <span>Cliente *</span>
+            <input id="invoice-client-name" name="cliente" type="text" maxlength="100" required>
+          </label>
+          <label class="field" for="invoice-dni">
+            <span>DNI o NIE *</span>
+            <input id="invoice-dni" name="dni" type="text" minlength="9" maxlength="9" pattern="([0-9]{8}[A-Za-zÑñ]|[A-Za-zÑñ][0-9]{7}[A-Za-zÑñ])" autocapitalize="characters" required>
+          </label>
+          <label class="field field-full" for="invoice-address">
+            <span>Dirección de facturación *</span>
+            <input id="invoice-address" name="direccion_facturacion" type="text" maxlength="250" autocomplete="street-address" required>
+          </label>
+        </div>
+        <div class="subsection">
+          <h3>Líneas de factura</h3>
+          <div id="invoice-lines" class="invoice-lines"></div>
+          <button id="invoice-add-line" class="secondary-button" type="button">Añadir línea</button>
+        </div>
+        <dl class="quote-totals budget-preview">
+          <div><dt>Subtotal</dt><dd id="invoice-preview-subtotal">0,00 €</dd></div>
+          <div><dt>IVA</dt><dd id="invoice-preview-iva">0,00 €</dd></div>
+          <div class="quote-total"><dt>Total</dt><dd id="invoice-preview-total">0,00 €</dd></div>
+        </dl>
+        <div class="form-footer">
+          <p id="invoice-message" class="status-message" role="status" aria-live="polite"></p>
+          <button id="invoice-submit" class="primary-button" type="submit">Crear factura</button>
+        </div>
+      </form>
+
+      <div class="subsection">
+        <h3>Facturas emitidas</h3>
+        <div id="invoice-history" class="invoice-history"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Las observaciones no marcadas como compartidas solo son visibles para el personal.</p>
+  </footer>
+</body>
+</html>
